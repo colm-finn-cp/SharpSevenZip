@@ -1,14 +1,14 @@
-﻿using SharpSevenZip.Exceptions;
+using SharpSevenZip.Exceptions;
+using NUnit.Framework;
 
 namespace SharpSevenZip.Tests;
 
-[TestFixture]
 public class LibraryManagerTests : TestBase
 {
     [Test]
     public void SetNonExistant7zDllLocationTest()
     {
-        Assert.Throws<SharpSevenZipLibraryException>(() => SharpSevenZipLibraryManager.SetLibraryPath("null"));
+        Assert.Throws<SharpSevenZipLibraryException>(() => SharpSevenZipBase.SetLibraryPath("null"));
     }
 
     [Test]
@@ -17,7 +17,7 @@ public class LibraryManagerTests : TestBase
         var features = SharpSevenZipBase.CurrentLibraryFeatures;
 
         // Exercising more code paths...
-        features = SharpSevenZipLibraryManager.CurrentLibraryFeatures;
+        features = SharpSevenZipBase.CurrentLibraryFeatures;
 
         Assert.Multiple(() =>
         {

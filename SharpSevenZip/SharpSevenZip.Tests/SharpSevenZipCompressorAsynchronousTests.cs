@@ -1,8 +1,8 @@
-﻿using SharpSevenZip.Exceptions;
+using SharpSevenZip.Exceptions;
+using NUnit.Framework;
 
 namespace SharpSevenZip.Tests;
 
-[TestFixture]
 public class SharpSevenZipCompressorAsynchronousTests : TestBase
 {
     [Test]

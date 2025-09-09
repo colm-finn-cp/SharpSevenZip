@@ -1,4 +1,5 @@
-﻿using SharpSevenZip.Lzma;
+using SharpSevenZip.Lzma;
+using NUnit.Framework;
 
 namespace SharpSevenZip.Tests;
 

@@ -1,4 +1,7 @@
-﻿namespace SharpSevenZip.Tests;
+namespace SharpSevenZip.Tests;
+
+using NUnit.Framework;
+using NUnit.Framework.Legacy;
 
 [TestFixture]
 public class SharpSevenZipExtractorAsynchronousTests : TestBase

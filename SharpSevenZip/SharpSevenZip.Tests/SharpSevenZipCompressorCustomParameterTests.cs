@@ -1,4 +1,5 @@
-﻿using SharpSevenZip.Exceptions;
+using SharpSevenZip.Exceptions;
+using NUnit.Framework;
 
 namespace SharpSevenZip.Tests;
 
@@ -8,7 +9,7 @@ namespace SharpSevenZip.Tests;
 [TestFixture]
 public class SharpSevenZipCompressorCustomParameterTests : TestBase
 {
-    [Test]
+    [TestCase]
     public void CompressWithCustomParameters_OnlyWorksWithCorrectMethod()
     {
         var compressor = new SharpSevenZipCompressor
@@ -19,14 +20,14 @@ public class SharpSevenZipCompressorCustomParameterTests : TestBase
 
         // Check parameters for PPMd compression.
         compressor.CustomParameters.Add("mem", "25");
-        Assert.Throws<CompressionFailedException>(() => compressor.CompressFiles(TemporaryFile, @"TestData\zip.zip"));
+        Assert.That(() => compressor.CompressFiles(TemporaryFile, @"TestData\zip.zip"), Throws.TypeOf<CompressionFailedException>());
         compressor.CustomParameters.Remove("mem");
         compressor.CustomParameters.Add("o", "10");
-        Assert.Throws<CompressionFailedException>(() => compressor.CompressFiles(TemporaryFile, @"TestData\zip.zip"));
+        Assert.That(() => compressor.CompressFiles(TemporaryFile, @"TestData\zip.zip"), Throws.TypeOf<CompressionFailedException>());
         compressor.CustomParameters.Remove("o");
     }
 
-    [Test]
+    [TestCase]
     public void InvalidCustomParameters_Throws()
     {
         var compressor = new SharpSevenZipCompressor
@@ -35,14 +36,14 @@ public class SharpSevenZipCompressorCustomParameterTests : TestBase
         };
 
         compressor.CustomParameters.Add("x", "3");
-        Assert.Throws<CompressionFailedException>(() => compressor.CompressFiles(TemporaryFile, @"TestData\zip.zip"));
+        Assert.That(() => compressor.CompressFiles(TemporaryFile, @"TestData\zip.zip"), Throws.TypeOf<CompressionFailedException>());
         compressor.CustomParameters.Remove("x");
 
         compressor.CustomParameters.Add("em", "AES128");
-        Assert.Throws<CompressionFailedException>(() => compressor.CompressFiles(TemporaryFile, @"TestData\zip.zip"));
+        Assert.That(() => compressor.CompressFiles(TemporaryFile, @"TestData\zip.zip"), Throws.TypeOf<CompressionFailedException>());
     }
 
-    [Test]
+    [TestCase]
     public void Zip_Deflate_WithCustomParameters()
     {
         var compressor = new SharpSevenZipCompressor
@@ -62,7 +63,7 @@ public class SharpSevenZipCompressorCustomParameterTests : TestBase
         compressor.CompressFiles(TemporaryFile, @"TestData\zip.zip");
     }
 
-    [Test]
+    [TestCase]
     public void Zip_Deflate64_WithCustomParameters()
     {
         var compressor = new SharpSevenZipCompressor
@@ -82,7 +83,7 @@ public class SharpSevenZipCompressorCustomParameterTests : TestBase
         compressor.CompressFiles(TemporaryFile, @"TestData\zip.zip");
     }
 
-    [Test]
+    [TestCase]
     public void Zip_PPMd_WithCustomParameters()
     {
         var compressor = new SharpSevenZipCompressor
@@ -97,7 +98,7 @@ public class SharpSevenZipCompressorCustomParameterTests : TestBase
         compressor.CompressFiles(TemporaryFile, @"TestData\zip.zip");
     }
 
-    [Test]
+    [TestCase]
     public void Zip_BZip2_WithCustomParameters()
     {
         var compressor = new SharpSevenZipCompressor
@@ -114,7 +115,7 @@ public class SharpSevenZipCompressorCustomParameterTests : TestBase
         compressor.CompressFiles(TemporaryFile, @"TestData\zip.zip");
     }
 
-    [Test]
+    [TestCase]
     public void SevenZip_Default_WithCustomParameters()
     {
         var compressor = new SharpSevenZipCompressor
@@ -139,7 +140,7 @@ public class SharpSevenZipCompressorCustomParameterTests : TestBase
         compressor.CompressFiles(TemporaryFile, @"TestData\zip.zip");
     }
 
-    [Test]
+    [TestCase]
     public void SevenZip_Lzma_WithCustomParameters()
     {
         var compressor = new SharpSevenZipCompressor
@@ -160,7 +161,7 @@ public class SharpSevenZipCompressorCustomParameterTests : TestBase
         compressor.CompressFiles(TemporaryFile, @"TestData\zip.zip");
     }
 
-    [Test]
+    [TestCase]
     public void SevenZip_Lzma2_WithCustomParameters()
     {
         var compressor = new SharpSevenZipCompressor

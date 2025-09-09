@@ -1,4 +1,6 @@
-﻿namespace SharpSevenZip.Tests;
+namespace SharpSevenZip.Tests;
+
+using NUnit.Framework;
 
 public abstract class TestBase
 {

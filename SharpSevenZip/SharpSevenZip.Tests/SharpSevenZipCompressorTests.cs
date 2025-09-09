@@ -1,4 +1,5 @@
-﻿using SharpSevenZip.Exceptions;
+using SharpSevenZip.Exceptions;
+using NUnit.Framework;
 
 namespace SharpSevenZip.Tests;
 
@@ -22,7 +23,7 @@ public class SharpSevenZipCompressorTests : TestBase
         }
     }
 
-    [Test]
+    [TestCase]
     public void CompressDirectory_WithSfnPath()
     {
         var compressor = new SharpSevenZipCompressor
@@ -42,7 +43,7 @@ public class SharpSevenZipCompressorTests : TestBase
         });
     }
 
-    [Test]
+    [TestCase]
     public void CompressDirectory_NonExistentDirectory()
     {
         var compressor = new SharpSevenZipCompressor();
@@ -51,7 +52,7 @@ public class SharpSevenZipCompressorTests : TestBase
         Assert.Throws<ArgumentException>(() => compressor.CompressDirectory("", TemporaryFile));
     }
 
-    [Test]
+    [TestCase]
     public void CompressFile_WithSfnPath()
     {
         var compressor = new SharpSevenZipCompressor
@@ -70,7 +71,7 @@ public class SharpSevenZipCompressorTests : TestBase
         });
     }
 
-    [Test]
+    [TestCase]
     public void CompressFileTest()
     {
         var compressor = new SharpSevenZipCompressor
@@ -90,7 +91,7 @@ public class SharpSevenZipCompressorTests : TestBase
         Assert.That(File.Exists(Path.Combine(OutputDirectory, "7z_LZMA2.7z")), Is.True);
     }
 
-    [Test]
+    [TestCase]
     public void CompressDirectoryTest()
     {
         var compressor = new SharpSevenZipCompressor
@@ -112,7 +113,7 @@ public class SharpSevenZipCompressorTests : TestBase
         Assert.That(Directory.GetFiles(OutputDirectory).Select(Path.GetFileName).ToArray(), Is.EqualTo(Directory.GetFiles("TestData").Select(Path.GetFileName).ToArray()));
     }
 
-    [Test]
+    [TestCase]
     public void CompressWithAppendModeTest()
     {
         var compressor = new SharpSevenZipCompressor
@@ -139,7 +140,7 @@ public class SharpSevenZipCompressorTests : TestBase
         }
     }
 
-    [Test]
+    [TestCase]
     public void ModifyProtectedArchiveTest()
     {
         var compressor = new SharpSevenZipCompressor
@@ -168,7 +169,7 @@ public class SharpSevenZipCompressorTests : TestBase
         });
     }
 
-    [Test]
+    [TestCase]
     public void ModifyNonArchiveTest()
     {
         var compressor = new SharpSevenZipCompressor
@@ -183,7 +184,7 @@ public class SharpSevenZipCompressorTests : TestBase
         Assert.Throws<SharpSevenZipArchiveException>(() => compressor.ModifyArchive(TemporaryFile, modificationList));
     }
 
-    [Test]
+    [TestCase]
     public void CompressWithModifyModeRenameTest()
     {
         var compressor = new SharpSevenZipCompressor
@@ -210,7 +211,7 @@ public class SharpSevenZipCompressorTests : TestBase
         });
     }
 
-    [Test]
+    [TestCase]
     public void CompressWithModifyModeDeleteTest()
     {
         var compressor = new SharpSevenZipCompressor
@@ -233,7 +234,7 @@ public class SharpSevenZipCompressorTests : TestBase
         Assert.That(File.Exists(Path.Combine(OutputDirectory, "7z_LZMA2.7z")), Is.False);
     }
 
-    [Test]
+    [TestCase]
     public void MultiVolumeCompressionTest()
     {
         var compressor = new SharpSevenZipCompressor
@@ -252,7 +253,7 @@ public class SharpSevenZipCompressorTests : TestBase
         });
     }
 
-    [Test]
+    [TestCase]
     public void CompressToStreamTest()
     {
         var compressor = new SharpSevenZipCompressor { DirectoryStructure = false };
@@ -272,7 +273,7 @@ public class SharpSevenZipCompressorTests : TestBase
         });
     }
 
-    [Test]
+    [TestCase]
     public void CompressFromStreamTest()
     {
         using (var input = File.OpenRead(@"TestData\zip.zip"))
@@ -297,7 +298,7 @@ public class SharpSevenZipCompressorTests : TestBase
         });
     }
 
-    [Test]
+    [TestCase]
     public void CompressFileDictionaryTest()
     {
         var compressor = new SharpSevenZipCompressor { DirectoryStructure = false };
@@ -319,11 +320,11 @@ public class SharpSevenZipCompressorTests : TestBase
         });
     }
 
-    [Test]
+    [TestCase]
     public void CompressStreamDictionaryTest()
     {
         var compressor = new SharpSevenZipCompressor { DirectoryStructure = false };
-        
+
         // Add creation and access time to the archive (write time is added automatically)
         compressor.CustomParameters.Add("tc", "on"); // Add creation time to archive files
         compressor.CustomParameters.Add("ta", "on"); // Add last access time to archive files
@@ -356,7 +357,7 @@ public class SharpSevenZipCompressorTests : TestBase
         compressor = new SharpSevenZipCompressor { DirectoryStructure = false, CompressionMode = CompressionMode.Append };
         compressor.CustomParameters.Add("tc", "on"); // Add creation time to archive files
         compressor.CustomParameters.Add("ta", "on"); // Add access
-        
+
         creationTime = creationTime.AddYears(-1);
         lastWriteTime = lastWriteTime.AddMonths(-1);
         lastAccessTime = lastAccessTime.AddDays(-1);
@@ -378,7 +379,7 @@ public class SharpSevenZipCompressorTests : TestBase
         }
     }
 
-    [Test]
+    [TestCase]
     public void ThreadedCompressionTest()
     {
         var tempFile1 = Path.Combine(OutputDirectory, "t1.7z");
@@ -408,7 +409,7 @@ public class SharpSevenZipCompressorTests : TestBase
         });
     }
 
-    [Test, TestCaseSource(nameof(CompressionMethods))]
+    [TestCaseSource(nameof(CompressionMethods))]
     public void CompressDifferentFormatsTest(CompressionMethod method)
     {
         var compressor = new SharpSevenZipCompressor
@@ -422,7 +423,7 @@ public class SharpSevenZipCompressorTests : TestBase
         Assert.That(File.Exists(TemporaryFile), Is.True);
     }
 
-    [Test]
+    [TestCase]
     public void AppendToArchiveWithEncryptedHeadersTest()
     {
         var compressor = new SharpSevenZipCompressor()
@@ -442,7 +443,7 @@ public class SharpSevenZipCompressorTests : TestBase
         compressor.CompressFilesEncrypted(TemporaryFile, "password", @"TestData\zip.zip");
     }
 
-    [Test]
+    [TestCase]
     public void AppendEncryptedFileToStreamTest()
     {
         using (var fileStream = new FileStream(TemporaryFile, FileMode.Create))

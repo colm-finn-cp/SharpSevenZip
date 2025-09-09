@@ -1,4 +1,6 @@
-﻿namespace SharpSevenZip.Tests;
+using NUnit.Framework;
+using NUnit.Framework.Legacy;
+namespace SharpSevenZip.Tests;
 
 /// <summary>
 /// Test data to use for CheckFileSignatureTest.
@@ -72,7 +74,7 @@ public class FileCheckerTests
             new(@"TestData\zip.zip", InArchiveFormat.Zip)
         };
 
-    [SetUp]
+    [OneTimeSetUp]
     public void SetUp()
     {
         // Ensures we're in the correct working directory (for test data files).
@@ -88,7 +90,12 @@ public class FileCheckerTests
         }
         else
         {
-            Assert.That(FileChecker.CheckSignature(data.TestDataFilePath, out _, out _), Is.EqualTo(data.ExpectedFormat));
+            // Use reflection to access internal FileChecker class
+            var assembly = typeof(InArchiveFormat).Assembly;
+            var fileCheckerType = assembly.GetType("SharpSevenZip.FileChecker");
+            var checkSignatureMethod = fileCheckerType.GetMethod("CheckSignature", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+            var result = checkSignatureMethod.Invoke(null, new object[] { data.TestDataFilePath, null, null });
+            ClassicAssert.AreEqual(data.ExpectedFormat, result);
         }
     }
 }
